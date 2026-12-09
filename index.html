@@ -644,3 +644,123 @@ link.click();
 
 </body>
 </html>
+<script>
+
+function generateProject(){
+
+    const text =
+    document.getElementById("ideaInput")
+    .value
+    .toLowerCase();
+
+    if(!text){
+        alert("Please enter a project idea.");
+        return;
+    }
+
+    const featureDatabase = {
+
+        "login":15,
+        "account":15,
+        "user":15,
+        "profile":15,
+
+        "chat":20,
+        "message":20,
+
+        "notification":5,
+        "alert":5,
+
+        "payment":25,
+        "subscription":20,
+
+        "marketplace":25,
+        "store":25,
+        "shop":25,
+
+        "dashboard":10,
+        "analytics":15,
+
+        "video":20,
+        "streaming":20,
+
+        "ai":30,
+        "chatbot":30,
+
+        "social":20,
+        "feed":20,
+        "post":20,
+
+        "map":10,
+        "gps":10,
+        "location":10,
+
+        "appointment":15,
+        "booking":15,
+
+        "multiplayer":35,
+        "online":35,
+
+        "fitness":10,
+        "tracking":10,
+        "health":10,
+
+        "recipe":10,
+        "school":10,
+        "study":10,
+        "quiz":10,
+
+        "game":20,
+        "inventory":15,
+        "leaderboard":10
+    };
+
+    let detectedFeatures = [];
+    let totalPrice = 25; // base price
+
+    for(const keyword in featureDatabase){
+
+        if(text.includes(keyword)){
+
+            detectedFeatures.push(keyword);
+
+            totalPrice +=
+            featureDatabase[keyword];
+        }
+    }
+
+    let complexity = "Simple";
+
+    if(totalPrice > 100)
+        complexity = "Medium";
+
+    if(totalPrice > 200)
+        complexity = "Advanced";
+
+    document.getElementById("appName")
+    .innerText =
+    detectedFeatures[0]
+    ? detectedFeatures[0].charAt(0).toUpperCase()
+      + detectedFeatures[0].slice(1)
+      + " Project"
+    : "Custom Project";
+
+    document.getElementById("appDesc")
+    .innerHTML =
+    `
+    <strong>Detected Features:</strong><br>
+    ${detectedFeatures.join(", ") || "Basic Functions"}
+    <br><br>
+    <strong>Complexity:</strong> ${complexity}
+    <br>
+    <strong>Estimated Price:</strong> $${totalPrice}
+    `;
+
+    alert(
+        `Price Estimate: $${totalPrice}\n\nFeatures Found: ${
+            detectedFeatures.length
+        }`
+    );
+}
+
+</script>
